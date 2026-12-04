@@ -20,6 +20,12 @@ sap.ui.define(
                     // show message
                     MessageToast.show(msg);
                 },
+                async onOpenDialog() {
+                    this.dialog ??= await this.loadFragment({
+                        name: "ui5.tutorial.walkthrough.view.HelloDialog",
+                    });
+                    this.dialog.open();
+                },
             },
         );
         return HelloPanel;
