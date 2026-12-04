@@ -26,6 +26,9 @@ sap.ui.define(
                     });
                     this.dialog.open();
                 },
+                onCloseDialog() {
+                    this.byId("helloDialog")?.close();
+                },
             },
         );
         return HelloPanel;
