@@ -1,7 +1,11 @@
 // webapp/controller/Detail.controller.js
 sap.ui.define(
-    ["sap/ui/core/mvc/Controller", "sap/ui/core/UIComponent"],
-    function (Controller, UIComponent) {
+    [
+        "sap/ui/core/mvc/Controller",
+        "sap/ui/core/routing/History",
+        "sap/ui/core/UIComponent",
+    ],
+    function (Controller, History, UIComponent) {
         "use strict";
 
         const Detail = Controller.extend(
@@ -22,6 +26,16 @@ sap.ui.define(
                             ),
                         model: "invoice",
                     });
+                },
+                onNavBack() {
+                    const history = History.getInstance();
+                    const previousHash = history.getPreviousHash();
+                    if (previousHash !== undefined) {
+                        window.history.go(-1);
+                    } else {
+                        const router = UIComponent.getRouterFor(this);
+                        router.navTo("overview", {}, true);
+                    }
                 },
             },
         );
