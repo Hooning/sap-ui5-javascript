@@ -5,8 +5,9 @@ sap.ui.define(
         "sap/ui/model/json/JSONModel",
         "sap/ui/model/Filter",
         "sap/ui/model/FilterOperator",
+        "sap/ui/core/UIComponent",
     ],
-    function (Controller, JSONModel, Filter, FilterOperator) {
+    function (Controller, JSONModel, Filter, FilterOperator, UIComponent) {
         "use strict";
 
         const App = Controller.extend(
@@ -36,6 +37,10 @@ sap.ui.define(
                     const list = this.byId("invoiceList");
                     const binding = list?.getBinding("items");
                     binding?.filter(filter);
+                },
+                onPress() {
+                    const router = UIComponent.getRouterFor(this);
+                    router.navTo("detail");
                 },
             },
         );
