@@ -3,9 +3,10 @@ sap.ui.define(
     [
         "sap/ui/core/mvc/Controller",
         "sap/ui/core/routing/History",
+        "sap/m/MessageToast",
         "sap/ui/core/UIComponent",
     ],
-    function (Controller, History, UIComponent) {
+    function (Controller, History, MessageToast, UIComponent) {
         "use strict";
 
         const Detail = Controller.extend(
@@ -18,6 +19,7 @@ sap.ui.define(
                         .attachPatternMatched(this.onObjectMatched, this);
                 },
                 onObjectMatched(event) {
+                    this.byId("rating").reset();
                     this.getView().bindElement({
                         path:
                             "/" +
@@ -36,6 +38,15 @@ sap.ui.define(
                         const router = UIComponent.getRouterFor(this);
                         router.navTo("overview", {}, true);
                     }
+                },
+                onRatingChange(event) {
+                    const value = event.getParameter("value");
+                    const resourceBundle = this.getView()
+                        .getModel("i18n")
+                        .getResourceBundle();
+                    MessageToast.show(
+                        resourceBundle.getText("ratingConfirmation", [value]),
+                    );
                 },
             },
         );
