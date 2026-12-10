@@ -37,7 +37,7 @@
                 <ObjectAttribute
                     title="{i18n>dateTitle}"
                     text="{
-                        path: 'invoice>OrderDate',
+                        path: 'invoice>ShippedDate',
                         type: 'Date',
                         formatOptions: {
                             style: 'long',
