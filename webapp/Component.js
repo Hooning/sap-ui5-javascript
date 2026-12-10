@@ -32,6 +32,11 @@ sap.ui.define(
                     // create the view based on the url/hash
                     this.getRouter().initialize();
                 },
+                getContentDensityClass() {
+                    return Device.support.touch
+                        ? "sapUiSizeCozy"
+                        : "sapUiSizeCompact";
+                },
             },
         );
         return Component;
