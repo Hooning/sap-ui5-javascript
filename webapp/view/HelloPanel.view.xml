@@ -5,7 +5,10 @@
     <Panel
         headerText="{i18n>helloPanelTitle}"
         class="sapUiResponsiveMargin"
-        width="auto" >
+        width="auto"
+        expandable="{device>/system/phone}"
+        expanded="{= !${device>/system/phone} }"
+    >
         <content>
             <Button
                 id="helloDialogButton"
@@ -18,7 +21,7 @@
                 text="{i18n>showHelloButtonText}"
                 press=".onShowHello"
                 class="myCustomButton"
-                />
+            />
             <Input
                 value="{/recipient/name}"
                 valueLiveUpdate="true"

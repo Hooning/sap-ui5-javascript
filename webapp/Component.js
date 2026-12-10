@@ -1,7 +1,7 @@
 // webapp/Component.js
 sap.ui.define(
-    ["sap/ui/core/UIComponent", "sap/ui/model/json/JSONModel"],
-    function (UIComponent, JSONModel) {
+    ["sap/ui/core/UIComponent", "sap/ui/model/json/JSONModel", "sap/ui/Device"],
+    function (UIComponent, JSONModel, Device) {
         "use strict";
 
         const Component = UIComponent.extend(
@@ -23,6 +23,11 @@ sap.ui.define(
                     };
                     const model = new JSONModel(data);
                     this.setModel(model);
+
+                    // set device model
+                    const deviceModel = new JSONModel(Device);
+                    deviceModel.setDefaultBindingMode("OneWay");
+                    this.setModel(deviceModel, "device");
 
                     // create the view based on the url/hash
                     this.getRouter().initialize();
