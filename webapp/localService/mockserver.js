@@ -7,7 +7,7 @@ sap.ui.define(["sap/ui/core/util/MockServer"], function (MockServer) {
             // create
             const mockServer = new MockServer({
                 rootUri: sap.ui.require.toUrl(
-                    "ui5/tutorial/walkthrough/V2/Northwind.svc/",
+                    "ui5/tutorial/walkthrough/V2/Northwind/Northwind.svc/",
                 ),
             });
             const urlParams = new URLSearchParams(window.location.search);
