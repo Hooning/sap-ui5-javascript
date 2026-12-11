@@ -6,13 +6,22 @@ sap.ui.define(
         "sap/ui/model/Filter",
         "sap/ui/model/FilterOperator",
         "sap/ui/core/UIComponent",
+        "../model/formatter",
     ],
-    function (Controller, JSONModel, Filter, FilterOperator, UIComponent) {
+    function (
+        Controller,
+        JSONModel,
+        Filter,
+        FilterOperator,
+        UIComponent,
+        formatter,
+    ) {
         "use strict";
 
         const App = Controller.extend(
             "ui5.tutorial.walkthrough.controller.App",
             {
+                formatter: formatter,
                 onInit() {
                     const viewModel = new JSONModel({
                         currency: "EUR",
